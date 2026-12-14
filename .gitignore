@@ -41,6 +41,7 @@
 *.su
 *.idb
 *.pdb
+*.dwo
 
 # Kernel Module Compile Results
 *.mod*
@@ -51,16 +52,15 @@ Module.symvers
 Mkfile.old
 dkms.conf
 
-
-# debug information files
-*.dwo
-
 # macOS files
 .DS_Store
 
-# Local editor configuration
+# Local editor settings
 .vscode/
 
-# Snake project generated files
+# Compiled program & build output
 snake
+build/
+
+# High score file
 highscore.txt
