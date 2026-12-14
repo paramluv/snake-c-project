@@ -1,5 +1,7 @@
+
 #include "raylib.h"
 #include "config.h"
+#include "ui.h"
 
 int main(void)
 {
@@ -17,21 +19,8 @@ int main(void)
 
         ClearBackground(BLACK);
 
-        DrawText("Score: 0", 10, 15, 20, WHITE);
-
-        for (int y = 0; y < GRID_HEIGHT; y++)
-        {
-            for (int x = 0; x < GRID_WIDTH; x++)
-            {
-                DrawRectangleLines(
-                    x * CELL_SIZE,
-                    y * CELL_SIZE + HUD_HEIGHT,
-                    CELL_SIZE,
-                    CELL_SIZE,
-                    DARKGRAY
-                );
-            }
-        }
+        ui_draw_board();
+        ui_draw_score(0);
 
         EndDrawing();
     }
