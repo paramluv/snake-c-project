@@ -1,25 +1,31 @@
 CC = clang
 
-RAYLIB_PATH = $(HOME)/Libraries/raylib/src
+BREW_PREFIX = $(shell brew --prefix)
 
-CFLAGS = -Wall -Wextra -std=c11 -g \
-         -Iinclude -I$(RAYLIB_PATH)
+CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -g
+CPPFLAGS = -Iinclude -I$(BREW_PREFIX)/include
 
-LIBS = -L$(RAYLIB_PATH) -lraylib \
-       -framework OpenGL \
-       -framework Cocoa \
-       -framework IOKit \
-       -framework CoreVideo
+LDFLAGS = -L$(BREW_PREFIX)/lib -lraylib \
+          -framework OpenGL \
+          -framework Cocoa \
+          -framework IOKit \
+          -framework CoreVideo
 
+TARGET = build/snake
 SRC = $(wildcard src/*.c)
 
-snake: $(SRC) $(wildcard include/*.h)
-	$(CC) $(CFLAGS) $(SRC) -o snake $(LIBS)
+all: $(TARGET)
 
-run: snake
-	./snake
+$(TARGET): $(SRC) | build
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(SRC) -o $(TARGET) $(LDFLAGS)
+
+build:
+	mkdir -p build
+
+run: $(TARGET)
+	./$(TARGET)
 
 clean:
-	rm -f snake
+	rm -rf build
 
-.PHONY: run clean
+.PHONY: all run clean

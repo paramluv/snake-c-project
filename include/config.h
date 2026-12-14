@@ -14,4 +14,7 @@
 #define HARD_INTERVAL 0.12f
 #define MIN_INTERVAL 0.07f
 
+#define FOODS_PER_LEVEL 5
+#define SPEED_INCREMENT 0.02f
+
 #endif
