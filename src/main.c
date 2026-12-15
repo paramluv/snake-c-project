@@ -1,7 +1,9 @@
+#include <stdio.h>
+#include <stdlib.h>
 
 #include "raylib.h"
 #include "config.h"
-#include "ui.h"
+#include "game.h"
 
 int main(void)
 {
@@ -13,19 +15,37 @@ int main(void)
 
     SetTargetFPS(60);
 
+    GameState *game = game_create();
+
+    if (game == NULL)
+    {
+        fprintf(stderr, "Failed to create game.\n");
+
+        CloseWindow();
+
+        return EXIT_FAILURE;
+    }
+
     while (!WindowShouldClose())
     {
+        float deltaTime = GetFrameTime();
+
+        game_input(game);
+
+        game_update(game, deltaTime);
+
         BeginDrawing();
 
         ClearBackground(BLACK);
 
-        ui_draw_board();
-        ui_draw_score(0);
+        game_draw(game);
 
         EndDrawing();
     }
 
+    game_destroy(game);
+
     CloseWindow();
 
-    return 0;
+    return EXIT_SUCCESS;
 }
