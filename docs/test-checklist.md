@@ -35,6 +35,43 @@ Remaining integration:
 - Apply the selected movement interval during gameplay.
 - Verify the controls during actual gameplay.
 
+Food Generation Tests — Issue #13
+
+Test environment:macOS, Clang, Raylib  
+Test file:`tests/test_food.c`
+
+| Occupied cell detection | Returns 1 | Returned 1 | PASS |
+| Empty cell detection | Returns 0 | Returned 0 | PASS |
+| Random food generation | Food appears within the board and outside the snake | All 100 generations were valid | PASS |
+| Almost full board | Food appears in the only available cell | Correct position generated | PASS |
+| Completely full board | Returns 0 and deactivates food | Returned 0, food inactive | PASS |
+
+Conclusion
+All five food generation tests passed successfully. The food generation module correctly detects occupied cells, generates valid food positions and identifies when the entire board is occupied.
+
+Remaining work
+Integrate food generation with snake movement, growth, scoring and the winning game state.
+
+Food Generation Module — Issue #13
+
+Memory management
+- The food generation module does not allocate dynamic memory.
+- Snake and Food structures are accessed through pointers.
+- The test program allocates the segment array using `malloc()`.
+- Allocation failure is checked before accessing memory.
+- Allocated memory is released using `free()`.
+- The pointer is reset to `NULL` after deallocation.
+
+Memory testing
+Tools:AddressSanitizer and macOS leaks.
+
+Results:
+- All five functional tests passed under AddressSanitizer.
+- No memory access errors were reported.
+- No memory leaks were detected by the macOS leaks tool.
+
+Conclusion
+No memory management problems were detected during the executed food generation tests.
 Game Screens Module
 
 Testing environment
