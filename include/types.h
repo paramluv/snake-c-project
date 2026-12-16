@@ -41,6 +41,8 @@ typedef struct {
     Snake snake;
     Food food;
 
+    Direction pendingDirection;
+
     int score;
     int highScore;
 
