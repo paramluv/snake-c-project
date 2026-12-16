@@ -11,6 +11,7 @@
 #include "config.h"
 #include "ui.h"
 
+// Allocate and initialize the game state.
 GameState *game_create(void)
 {
     GameState *game = calloc(1, sizeof(GameState));
@@ -27,6 +28,7 @@ GameState *game_create(void)
     return game;
 }
 
+// Release all dynamically allocated memory.
 void game_destroy(GameState *game)
 {
     if (game == NULL)
@@ -42,6 +44,7 @@ void game_destroy(GameState *game)
     free(game);
 }
 
+// Start or restart the game.
 int game_start(GameState *game, int difficulty)
 {
     if (game->snake.segments != NULL)
@@ -76,6 +79,7 @@ int game_start(GameState *game, int difficulty)
     return 1;
 }
 
+// Prevent the snake from reversing its direction.
 static void game_request_direction(GameState *game,
                                    Direction direction)
 {
@@ -92,6 +96,7 @@ static void game_request_direction(GameState *game,
     game->pendingDirection = direction;
 }
 
+// Process keyboard input.
 void game_input(GameState *game)
 {
     switch (game->status)
@@ -163,15 +168,120 @@ void game_input(GameState *game)
     }
 }
 
-void game_update(GameState *game, float deltaTime)
+// Compare two positions on the board.
+static int positions_equal(Position first, Position second)
 {
-    // Gameplay mechanics will be connected
-    // after the snake module is available.
-
-    (void)game;
-    (void)deltaTime;
+    return first.x == second.x &&
+           first.y == second.y;
 }
 
+// Update and save the high score.
+static void game_update_high_score(GameState *game)
+{
+    if (game->score > game->highScore)
+    {
+        game->highScore = game->score;
+
+        if (!score_save(game->highScore))
+        {
+            fprintf(stderr, "Failed to save high score.\n");
+        }
+    }
+}
+
+// Perform one movement step.
+static void game_step(GameState *game)
+{
+    // Apply the requested direction.
+    snake_change_direction(
+        &game->snake,
+        game->pendingDirection
+    );
+
+    game->pendingDirection = game->snake.direction;
+
+    // Remember the tail position before movement.
+    Position oldTail =
+        game->snake.segments[game->snake.length - 1].position;
+
+    // Move the snake.
+    snake_move(&game->snake);
+
+    // Check collision with the walls.
+    if (snake_check_wall_collision(&game->snake))
+    {
+        game->status = GAME_OVER;
+        return;
+    }
+
+    // Check collision with the snake's body.
+    if (snake_check_self_collision(&game->snake))
+    {
+        game->status = GAME_OVER;
+        return;
+    }
+
+    Position head = game->snake.segments[0].position;
+
+    // Check whether the snake has reached the food.
+    if (game->food.active &&
+        positions_equal(head, game->food.position))
+    {
+        // Increase the snake's length.
+        if (!snake_grow(&game->snake))
+        {
+            fprintf(stderr, "Failed to grow snake.\n");
+
+            game->status = GAME_OVER;
+            return;
+        }
+
+        // Keep the previous tail position when growing.
+        game->snake.segments[
+            game->snake.length - 1
+        ].position = oldTail;
+
+        // Increase the score.
+        game->score++;
+
+        // Update the persistent high score.
+        game_update_high_score(game);
+
+        // Increase movement speed when necessary.
+        timing_update_speed(game);
+
+        // Generate new food or declare victory.
+        if (!food_generate(&game->food, &game->snake))
+        {
+            game->status = WON;
+        }
+    }
+}
+
+// Update gameplay according to elapsed time.
+void game_update(GameState *game, float deltaTime)
+{
+    if (game->status != PLAYING)
+    {
+        return;
+    }
+
+    // Perform all movement steps that are due.
+    while (timing_update(game, deltaTime))
+    {
+        game_step(game);
+
+        if (game->status != PLAYING)
+        {
+            break;
+        }
+
+        // Do not add the same frame time twice.
+        deltaTime = 0.0f;
+    }
+}
+
+// Draw the snake.
 static void game_draw_snake(const Snake *snake)
 {
     for (int i = 0; i < snake->length; i++)
@@ -195,6 +305,7 @@ static void game_draw_snake(const Snake *snake)
     }
 }
 
+// Draw the food.
 static void game_draw_food(const Food *food)
 {
     if (!food->active)
@@ -211,6 +322,7 @@ static void game_draw_food(const Food *food)
     );
 }
 
+// Draw the current game state.
 void game_draw(const GameState *game)
 {
     if (game->status == MENU)
