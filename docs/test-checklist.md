@@ -1,12 +1,14 @@
-SNAKE GAME - TESTING AND VERIFICATION REPORT
+SNAKE GAME - FINAL TESTING AND VERIFICATION REPORT
 
 1. Testing Environment
 
-Operating system: macOS
+Operating system: macOS 15.8.1
+Architecture: X86-64
 Programming language: C11
 Compiler: Clang
-Graphics library: Raylib
+Graphics library: Raylib 5.5
 Development environment: Visual Studio Code
+Final verification date: 16 December 2026
 
 Testing tools:
 - Automated assertions using assert().
@@ -130,6 +132,7 @@ Memory management:
 - The segment pointer is reset to NULL after destruction.
 
 Final sanitizer verification:
+
 All 6 test groups passed under AddressSanitizer and UndefinedBehaviorSanitizer.
 
 No memory-access errors or undefined behaviour were reported.
@@ -350,13 +353,59 @@ PASS.
 Repeated allocation, growth and restart testing:
 PASS - 100 restart cycles.
 
-Complete game memory-leak verification:
-Not yet confirmed.
+Memory-Leak Verification
 
-Passing AddressSanitizer does not independently prove the absence of memory leaks.
+Tester: Student 2 (Zlata)
+Date: 16 December 2026
+Operating system: macOS 15.8.1
+Architecture: X86-64
+Analysis tool: /usr/bin/leaks
+Test executable: test_game
+
+Command executed:
+
+(cd build/test-run && leaks --atExit -- ../test_game)
+
+Observed output:
+
+Running game integration tests...
+
+PASS: Game creation
+PASS: Difficulty selection
+PASS: Automatic timed movement
+PASS: Food consumption, scoring and growth
+PASS: Wall collision and game over
+PASS: Self collision and game over
+PASS: Vacating tail exception
+PASS: Pause and resume
+PASS: Integrated speed progression
+PASS: Full-board victory
+PASS: 100 repeated restarts
+PASS: Multiple movement steps per frame
+
+All 12 integration tests passed!
+
+Memory analysis output:
+
+Process 56896: 828 nodes malloced for 75 KB
+Process 56896: 0 leaks for 0 total leaked bytes.
+
+Final memory-leak result:
+PASS.
+
+Number of detected memory leaks: 0.
+Total leaked memory: 0 bytes.
+
+Conclusion:
+
+No memory-access errors, undefined behaviour or memory leaks were detected during the executed gameplay integration tests.
+
+These results apply to the tested execution paths.
 
 
 10. Manual Gameplay Verification
+
+Tester: Student 2 (Zlata)
 
 Manual gameplay testing was performed using the graphical application.
 
@@ -381,10 +430,64 @@ The manual testing checklist includes:
 - Application closing.
 - High-score persistence across game sessions.
 
-Individual manual test results should be confirmed before final submission.
+Manual gameplay testing was completed.
+
+Individual manual test observations were not recorded separately.
 
 
-11. Final Test Summary
+11. Final Build Verification
+
+Date: 16 December 2026
+Branch: main
+Merge commit tested: 499c1c2
+Pull request: #22
+
+Commands executed:
+
+make clean
+make
+make run
+
+Observed results:
+
+- Previous build files removed successfully.
+- Project compiled successfully.
+- No compiler errors or warnings were reported.
+- Raylib 5.5 initialized successfully.
+- OpenGL initialized successfully.
+- Game window opened successfully.
+- Window dimensions: 500 x 550 pixels.
+- Target frame rate: 60 FPS.
+- Graphical resources were unloaded when closing the game.
+- Application closed successfully.
+
+Result: PASS.
+
+
+12. GitHub Collaboration Verification
+
+The project was developed using individual feature branches, GitHub issues, commits and pull requests.
+
+The final verification branch was successfully reviewed and merged into the main branch through pull request #22.
+
+At the time of final build verification, the local main branch was synchronized with origin/main and the working tree was clean.
+
+Git contribution verification:
+
+Student 1 - Corina (paramluv):
+8 non-merge commits.
+18 merge commits.
+
+Student 2 - Zlata (Zlata and cZlata):
+12 non-merge commits.
+2 merge commits.
+
+These statistics were recorded before the final documentation update.
+
+Both students contributed meaningful development work and participated in project integration.
+
+
+13. Final Test Summary
 
 High-score module: 9/9 passed.
 Start menu module: 6/6 passed.
@@ -400,20 +503,28 @@ Final automated integration testing:
 12/12 passed.
 
 AddressSanitizer:
-No memory-access errors reported during the executed tests.
+No memory-access errors reported.
 
 UndefinedBehaviorSanitizer:
-No undefined behaviour reported during the executed tests.
+No undefined behaviour reported.
 
 Repeated restart testing:
 100/100 successful restart cycles.
 
-Outstanding verification:
-- Confirm complete game memory-leak testing results.
-- Confirm individual manual gameplay results, including rapid direction changes.
+Memory-leak verification:
+PASS - 0 leaks for 0 total leaked bytes.
+
+Manual gameplay verification:
+Completed.
+
+Final compilation:
+PASS.
+
+Final application launch and termination:
+PASS.
 
 
-12. Final Conclusion
+14. Final Conclusion
 
 All documented module tests and automated gameplay integration tests passed successfully.
 
@@ -421,4 +532,14 @@ The automated tests confirm correct snake movement, growth, collision detection,
 
 No memory-access errors or undefined behaviour were reported during the executed sanitizer tests.
 
-The remaining manual and memory-leak verification results must be recorded separately before final submission.
+No memory leaks were detected during the gameplay integration tests.
+
+All 100 repeated restart cycles completed successfully.
+
+Manual gameplay testing was completed.
+
+The final application was successfully compiled and executed.
+
+Both students contributed to the development, testing and integration of the project.
+
+The project is ready for submission.

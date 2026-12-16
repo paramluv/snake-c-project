@@ -33,13 +33,14 @@ The project was developed collaboratively using Git and GitHub, with separate fe
 3. Technologies Used
 
 - C programming language (C11)
-- Raylib graphics library
+- Raylib 5.5
 - Clang compiler
 - Make
 - Git and GitHub
 - Visual Studio Code
 - AddressSanitizer
 - UndefinedBehaviorSanitizer
+- macOS leaks
 
 
 4. Project Structure
@@ -257,6 +258,8 @@ The head moves one cell in the selected direction.
 
 Opposite-direction movement is prevented.
 
+Direction requests are validated against the actual movement direction to prevent illegal reversals caused by rapid keyboard input.
+
 Food Generation
 
 The food generation algorithm counts all unoccupied cells and randomly selects one of them.
@@ -391,7 +394,55 @@ The snake mechanics and gameplay integration tests were compiled and executed wi
 
 All six snake mechanics test groups and all twelve gameplay integration tests passed without reported memory-access errors or undefined behaviour.
 
-Complete game memory-leak verification has not yet been confirmed.
+Memory-leak verification was performed using the macOS leaks tool on 16 December 2026.
+
+All 12 integration tests passed, including 100 repeated restart cycles.
+
+Result: 0 leaks for 0 total leaked bytes.
+
+No memory leaks were detected during the executed integration tests.
+
+Manual Testing
+
+Manual gameplay testing was completed using the graphical application.
+
+Final Build Verification
+
+The final version was successfully compiled and executed from the main branch without reported compiler errors or warnings.
+
+Raylib initialized successfully and the application closed normally.
+
+Running the Integration Tests
+
+For a manual raylib installation, execute the following commands from the project directory:
+
+mkdir -p build
+
+clang -std=c11 -Wall -Wextra -Wpedantic -g \
+-Iinclude \
+-I"$HOME/Libraries/raylib/src" \
+tests/test_game.c src/game.c src/snake.c \
+src/food.c src/score.c src/menu.c \
+src/timing.c src/ui.c \
+-L"$HOME/Libraries/raylib/src" -lraylib \
+-framework OpenGL -framework Cocoa \
+-framework IOKit -framework CoreVideo \
+-o build/test_game
+
+mkdir -p build/test-run
+
+(cd build/test-run && ../test_game)
+
+To check for memory leaks:
+
+(cd build/test-run && leaks --atExit -- ../test_game)
+
+The separate test directory prevents the tests from modifying the game's actual high-score file.
+
+For AddressSanitizer and UndefinedBehaviorSanitizer testing, add the following compiler options and rebuild the test executable:
+
+-fsanitize=address,undefined
+-fno-omit-frame-pointer
 
 Detailed test results are available in:
 
@@ -427,6 +478,7 @@ Student 2 - Zlata (cZlata)
 - Gameplay integration.
 - Automated integration testing.
 - Final testing documentation.
+- Final memory verification.
 
 Shared Responsibilities
 
@@ -449,3 +501,7 @@ The project was developed using:
 - Integration into the main branch.
 
 Each student contributed individual modules and participated in the integration of the complete application.
+
+Repository:
+
+https://github.com/paramluv/snake-c-project
