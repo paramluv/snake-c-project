@@ -72,3 +72,53 @@ Results:
 
 Conclusion
 No memory management problems were detected during the executed food generation tests.
+Game Screens Module
+
+Testing environment
+- Operating system: macOS
+- Compiler: Clang
+- Graphics library: Raylib
+- Window dimensions: 500 × 550 pixels
+
+Test results
+| Normal game board | Grid and score are displayed correctly | PASS |
+| Pause screen | Pause message and instructions are displayed | PASS |
+| Game over screen | Game over message and scores are displayed | PASS |
+| Victory screen | Victory message and scores are displayed | PASS |
+| Screen switching | Screens change without crashes | PASS |
+| Window closing | Application closes successfully | PASS |
+
+Memory management
+- The UI module does not directly allocate dynamic memory.
+- Screen rendering is separated from game logic.
+- Graphical resources are released when the test window is closed.
+
+Remaining integration
+- Connect the pause screen to the actual game state.
+- Display the game over screen when a collision occurs.
+- Display the victory screen when the board is completely occupied.
+- Connect restart and resume controls to the game logic.
+Movement timing and speed progression — Issue #17
+
+Test results
+- Normal difficulty (0.20 seconds): PASS
+- Hard difficulty (0.12 seconds): PASS
+- Time-controlled movement: PASS
+- Speed progression after five foods: PASS
+- Minimum movement interval (0.07 seconds): PASS
+- Pause behaviour: PASS
+- Movement timer reset: PASS
+
+Result:7/7 tests passed.
+
+Memory management
+- The timing module does not perform dynamic memory allocation.
+- GameState is accessed through a pointer.
+- No additional memory needs to be released by the timing module.
+
+Remaining integration
+- Connect movement timing to the main game loop.
+- Use Raylib's GetFrameTime() to obtain elapsed time.
+- Update the movement interval after food consumption.
+- Verify movement timing during actual gameplay, including pause and restart.
+- Handle multiple movement steps when a frame takes unusually long.
