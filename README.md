@@ -307,15 +307,40 @@ A smaller movement interval results in faster snake movement.
 - Make
 - Raylib graphics library
 
-Raylib can be installed using Homebrew:
+No additional image, sound or font assets are required. The game uses raylib's built-in drawing functions and default font.
+
+Option 1 - Install raylib using Homebrew.
 
 brew install raylib
 
-Alternatively, raylib can be compiled manually and placed in:
+The Makefile automatically obtains the Homebrew installation directory using brew --prefix.
+
+Option 2 - Install raylib manually.
+
+Download raylib 5.5:
+
+https://github.com/raysan5/raylib/releases/tag/5.5
+
+Extract the raylib source code and place the raylib directory inside:
+
+$HOME/Libraries/
+
+The expected source directory is:
 
 $HOME/Libraries/raylib/src
 
-The Makefile supports both installation locations.
+Compile raylib using the following commands:
+
+cd "$HOME/Libraries/raylib/src"
+make PLATFORM=PLATFORM_DESKTOP RAYLIB_LIBTYPE=STATIC
+
+This creates the libraylib.a static library.
+
+The Makefile supports both installation methods.
+
+No developer-specific absolute file paths are required.
+
+The final build was verified on macOS 15.8.1 using the manual raylib installation method.
 
 
 12. Building and Running
@@ -339,6 +364,8 @@ make run
 Remove compiled files:
 
 make clean
+
+If the repository is private, GitHub access permission is required before cloning.
 
 
 13. Controls
@@ -370,6 +397,18 @@ test_timing.c - Movement timing and speed progression.
 test_ui.c - Game screen rendering.
 
 test_game.c - Complete gameplay integration.
+
+Module Test Results
+
+High-score module: 9/9 passed.
+Start menu module: 6/6 passed.
+Snake mechanics: 6/6 test groups passed.
+Food generation: 5/5 passed.
+Game screens: 6/6 passed.
+Movement timing: 7/7 passed.
+Gameplay integration: 12/12 passed.
+
+Total: 51 successful tests and test groups.
 
 Integration Test Results
 
@@ -405,6 +444,25 @@ No memory leaks were detected during the executed integration tests.
 Manual Testing
 
 Manual gameplay testing was completed using the graphical application.
+
+The manual testing checklist covers:
+- Application launch.
+- Start menu.
+- Normal and Hard difficulty selection.
+- Automatic movement.
+- Arrow keys and WASD controls.
+- Opposite-direction prevention.
+- Rapid direction changes.
+- Food consumption and snake growth.
+- Score display.
+- Pause and resume.
+- Game Over screen.
+- Restart functionality.
+- Return to the main menu.
+- High-score persistence.
+- Application closing.
+
+Individual manual test observations were not recorded separately.
 
 Final Build Verification
 
@@ -451,7 +509,19 @@ docs/test-checklist.md
 
 15. Individual Contributions
 
+The project was developed collaboratively by two students.
+
+Contribution Table
+
+| Team member | Implemented functions and modules | Tests performed |
+|---|---|---|
+| Corina (paramluv) | snake.c, snake.h, snake_create(), snake_destroy(), snake_move(), snake_change_direction(), snake_grow(), snake_check_wall_collision(), snake_check_self_collision() | Snake initialization, movement, direction validation, dynamic memory allocation, array expansion, snake growth, wall collision and self-collision. |
+| Zlata (cZlata) | food.c, food.h, score.c, score.h, menu.c, menu.h, ui.c, ui.h, timing.c, timing.h, gameplay integration in game.c | Food generation, high-score persistence, menu selection, game screens, movement timing, speed progression, 12 automated gameplay integration tests, 100 restart cycles, sanitizer testing and memory-leak verification. |
+| Both members | Shared data structures, project architecture, module integration, GitHub collaboration and project documentation. | Gameplay verification and project integration. |
+
 Student 1 - Corina (paramluv)
+
+Main responsibilities:
 
 - Snake data structures.
 - Snake initialization and destruction.
@@ -466,6 +536,8 @@ Student 1 - Corina (paramluv)
 - Integration and project documentation.
 
 Student 2 - Zlata (cZlata)
+
+Main responsibilities:
 
 - Graphical game board.
 - Food generation.
@@ -502,6 +574,29 @@ The project was developed using:
 
 Each student contributed individual modules and participated in the integration of the complete application.
 
+Git history, feature branches, issues and pull requests are available in the GitHub repository.
+
 Repository:
 
 https://github.com/paramluv/snake-c-project
+
+
+17. Final Conclusion
+
+The project implements the classic Snake game with automatic movement, dynamic snake growth, collision detection, random food generation, difficulty selection, progressive speed, persistent high scores and multiple game states.
+
+The application uses dynamically allocated structures and arrays with appropriate memory allocation checks and cleanup.
+
+All documented module tests and automated integration tests passed successfully.
+
+All 100 repeated restart cycles completed successfully.
+
+No memory-access errors or undefined behaviour were reported during sanitizer testing.
+
+No memory leaks were detected during the gameplay integration tests.
+
+The final application was successfully compiled and executed.
+
+Both students contributed to the development, testing and integration of the project.
+
+The project is ready for submission.
