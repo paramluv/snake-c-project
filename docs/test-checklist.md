@@ -35,6 +35,32 @@ Remaining integration:
 - Apply the selected movement interval during gameplay.
 - Verify the controls during actual gameplay.
 
+Game Screens Module
+
+Testing environment
+- Operating system: macOS
+- Compiler: Clang
+- Graphics library: Raylib
+- Window dimensions: 500 × 550 pixels
+
+Test results
+| Normal game board | Grid and score are displayed correctly | PASS |
+| Pause screen | Pause message and instructions are displayed | PASS |
+| Game over screen | Game over message and scores are displayed | PASS |
+| Victory screen | Victory message and scores are displayed | PASS |
+| Screen switching | Screens change without crashes | PASS |
+| Window closing | Application closes successfully | PASS |
+
+Memory management
+- The UI module does not directly allocate dynamic memory.
+- Screen rendering is separated from game logic.
+- Graphical resources are released when the test window is closed.
+
+Remaining integration
+- Connect the pause screen to the actual game state.
+- Display the game over screen when a collision occurs.
+- Display the victory screen when the board is completely occupied.
+- Connect restart and resume controls to the game logic.
 Movement timing and speed progression — Issue #17
 
 Test results
