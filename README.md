@@ -45,6 +45,7 @@ The project was developed collaboratively using Git and GitHub, with separate fe
 
 4. Project Structure
 
+```text
 snake-c-project/
 |
 |-- include/
@@ -83,7 +84,7 @@ snake-c-project/
 |-- Makefile
 |-- README.md
 |-- .gitignore
-
+```
 
 5. Module Responsibilities
 
