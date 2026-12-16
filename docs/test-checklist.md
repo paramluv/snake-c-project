@@ -35,6 +35,33 @@ Remaining integration:
 - Apply the selected movement interval during gameplay.
 - Verify the controls during actual gameplay.
 
+Tester: Student 1 (Corina)
+
+Environment: macOS, Clang, C11
+
+Snake mechanics — Issue #10
+Test results
+- Snake initialization: PASS
+- Snake movement: PASS
+- Direction changes and reversal prevention: PASS
+- Snake growth and dynamic memory allocation: PASS
+- Wall collision detection: PASS
+- Self-collision detection: PASS
+Result: 6/6 test groups passed.
+Memory management
+- Dynamic memory allocated using malloc().
+- realloc() used to increase snake capacity.
+- Original allocation preserved if realloc() fails.
+- Memory released using free().
+- Snake pointers reset after destruction.
+- AddressSanitizer tests completed without reported memory-access errors.
+- Leak detection unavailable on the current macOS environment.
+Remaining integration
+- Connect snake movement to the game loop.
+- Connect wall and self-collision detection to game-over handling.
+- Connect snake growth to food consumption.
+- Verify movement and direction handling during gameplay.
+- Test repeated game restarts and memory cleanup.
 Food Generation Tests — Issue #13
 
 Test environment:macOS, Clang, Raylib  
